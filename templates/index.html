@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Jonaid Asal - IT Student & Developer</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="container">
+            <div class="nav-brand">Jonaid Asal</div>
+            <div class="nav-toggle" id="navToggle">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+            <ul class="nav-menu" id="navMenu">
+                <li><a href="#home" class="nav-link">Home</a></li>
+                <li><a href="#about" class="nav-link">About</a></li>
+                <li><a href="#projects" class="nav-link">Projects</a></li>
+                <li><a href="#skills" class="nav-link">Skills</a></li>
+                <li><a href="#contact" class="nav-link">Contact</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero">
+        <div class="container">
+            <div class="hero-content">
+                <div class="hero-text">
+                    <h1 class="hero-title">Hi, I'm <span class="highlight">Jonaid Asal</span></h1>
+                    <h2 class="hero-subtitle">IT Student & Developer</h2>
+                    <p class="hero-description">
+                        Building innovative solutions through Web Development, System Design, 
+                        and Real-world Applications
+                    </p>
+                    <div class="hero-buttons">
+                        <a href="#projects" class="btn btn-primary">View Projects</a>
+                        <a href="#contact" class="btn btn-secondary">Get in Touch</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="about">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">About Me</h2>
+                <div class="section-line"></div>
+            </div>
+            <div class="about-content">
+                <div class="about-text">
+                    <p>
+                        I'm an IT student passionate about creating practical solutions through technology. 
+                        My focus areas include web development, system design, and implementing real-world 
+                        applications that solve genuine problems.
+                    </p>
+                    <p>
+                        With expertise in both frontend and backend development, I specialize in building 
+                        complete systems from IoT safety devices to AI-powered platforms and digitalized 
+                        management systems.
+                    </p>
+                    <div class="focus-areas">
+                        <div class="focus-item">
+                            <h4>Web Development</h4>
+                            <p>Full-stack development with modern frameworks and technologies</p>
+                        </div>
+                        <div class="focus-item">
+                            <h4>System Design</h4>
+                            <p>Architecture and implementation of scalable solutions</p>
+                        </div>
+                        <div class="focus-item">
+                            <h4>IoT & AI</h4>
+                            <p>Integration of emerging technologies for practical applications</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Projects Section -->
+    <section id="projects" class="projects">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">Featured Projects</h2>
+                <div class="section-line"></div>
+            </div>
+            <div class="projects-grid">
+                {% for project in projects %}
+                <div class="project-card">
+                    <div class="project-category">{{ project.category }}</div>
+                    <h3 class="project-title">{{ project.title }}</h3>
+                    <p class="project-description">{{ project.description }}</p>
+                    <div class="project-features">
+                        <h4>Key Features:</h4>
+                        <ul>
+                            {% for feature in project.features %}
+                            <li>{{ feature }}</li>
+                            {% endfor %}
+                        </ul>
+                    </div>
+                    <div class="project-tech">
+                        {% for tech in project.tech_stack %}
+                        <span class="tech-tag">{{ tech }}</span>
+                        {% endfor %}
+                    </div>
+                </div>
+                {% endfor %}
+            </div>
+        </div>
+    </section>
+
+    <!-- Skills Section -->
+    <section id="skills" class="skills">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">Technical Skills</h2>
+                <div class="section-line"></div>
+            </div>
+            <div class="skills-grid">
+                {% for skill in skills %}
+                <div class="skill-card">
+                    <div class="skill-header">
+                        <h3 class="skill-name">{{ skill.name }}</h3>
+                        <span class="skill-percentage">{{ skill.level }}%</span>
+                    </div>
+                    <div class="skill-bar">
+                        <div class="skill-progress" data-progress="{{ skill.level }}"></div>
+                    </div>
+                    <p class="skill-description">{{ skill.description }}</p>
+                </div>
+                {% endfor %}
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="contact">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">Get In Touch</h2>
+                <div class="section-line"></div>
+            </div>
+            <div class="contact-content">
+                <div class="contact-text">
+                    <p>
+                        I'm currently open to discussing new projects, collaboration opportunities, 
+                        or just a friendly chat about technology.
+                    </p>
+                    <p>Feel free to reach out!</p>
+                </div>
+                <div class="contact-info">
+                    <div class="contact-item">
+                        <h4>Email</h4>
+                        <p>jonaidasal4@gmail.com</p>
+                    </div>
+                    <div class="contact-item">
+                        <h4>Location</h4>
+                        <p>Philippines</p>
+                    </div>
+                    <div class="contact-item">
+                        <h4>Status</h4>
+                        <p>Available for Projects</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <p>&copy; 2024 Jonaid Asal. All rights reserved.</p>
+        </div>
+        <script type="module">
+    import Chatbot from "https://cdn.jsdelivr.net/gh/Mawlow/FlowiseChatEmbed/dist/web.js"
+    Chatbot.init({
+        chatflowid: "b473c933-74a7-4aab-ba41-7ca4d6e1368b",
+        apiHost: "https://cloud.flowiseai.com",
+    })
+</script>
+
+    </footer>
+
+    <script src="{{ url_for('static', filename='js/main.js') }}"></script>
+</body>
+</html>
